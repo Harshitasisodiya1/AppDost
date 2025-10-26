@@ -1,0 +1,301 @@
+/* ================================== */
+/* 1. SECTION LAYOUT */
+/* ================================== */
+.projects-section {
+    padding: 80px 20px;
+    background: linear-gradient(135deg, #f0f4ff, #e0ebff);
+    font-family: 'Poppins', sans-serif;
+}
+
+.projects-header {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.projects-title {
+    font-size: 3rem;
+    font-weight: 800;
+    margin-bottom: 15px;
+    background: linear-gradient(90deg, #6366f1, #8b5cf6, #ec4899);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    transition: all 0.3s ease;
+}
+
+.projects-title:hover {
+    letter-spacing: 2px;
+}
+
+.projects-subtitle {
+    font-size: 1.1rem;
+    color: #4b5563;
+}
+
+/* ================================== */
+/* 2. PROJECTS GRID */
+/* ================================== */
+.projects-grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 35px;
+}
+
+/* ================================== */
+/* 3. PROJECT CARD */
+/* ================================== */
+.project-card {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(15px);
+    border-radius: 25px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.5s ease, box-shadow 0.5s ease;
+    position: relative;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    cursor: pointer;
+}
+
+.project-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(45deg, #6366f1, #8b5cf6, #ec4899, #f43f5e);
+    opacity: 0.15;
+    transform: rotate(0deg);
+    transition: transform 0.8s linear;
+    z-index: 0;
+}
+
+.project-card:hover::before {
+    transform: rotate(45deg);
+}
+
+.project-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 25px 45px rgba(0,0,0,0.2);
+}
+
+/* ================================== */
+/* 4. IMAGE AREA */
+/* ================================== */
+.project-image-area {
+    width: 100%;
+    height: 200px;
+    overflow: hidden;
+    position: relative;
+}
+
+.project-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease, filter 0.5s ease;
+}
+
+.project-card:hover .project-image {
+    transform: scale(1.08);
+    filter: brightness(1.15);
+}
+
+/* ================================== */
+/* 5. BADGES */
+/* ================================== */
+.project-badges {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    display: flex;
+    gap: 10px;
+    z-index: 2;
+}
+
+.badge {
+    background: linear-gradient(90deg, #6366f1, #8b5cf6);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+}
+
+.badge-icon {
+    font-size: 0.6rem;
+}
+
+.project-card:hover .badge {
+    transform: scale(1.1);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+}
+
+/* ================================== */
+/* 6. CARD CONTENT */
+/* ================================== */
+.card-content-body {
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    z-index: 1;
+    position: relative;
+}
+
+.project-category {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #8b5cf6;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.project-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #111827;
+}
+
+.project-description {
+    font-size: 0.95rem;
+    color: #4b5563;
+    line-height: 1.6;
+}
+
+.project-meta {
+    font-size: 0.85rem;
+    color: #6b7280;
+}
+
+/* ================================== */
+/* 7. TECHNOLOGY TAGS */
+/* ================================== */
+.project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.tech-tag {
+    background: rgba(255, 255, 255, 0.2);
+    color: #111827;
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+}
+
+.tech-tag:hover {
+    background: linear-gradient(90deg, #8b5cf6, #ec4899);
+    color: #fff;
+    transform: scale(1.1);
+}
+
+/* ================================== */
+/* 8. ACTION BUTTONS */
+/* ================================== */
+.project-buttons {
+    display: flex;
+    gap: 15px;
+    margin-top: 15px;
+    flex-wrap: wrap;
+}
+
+.btn-project-primary {
+    background: linear-gradient(90deg, #6366f1, #8b5cf6);
+    color: white;
+    padding: 10px 22px;
+    border-radius: 12px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.3s ease;
+}
+
+.btn-project-primary:hover {
+    background: linear-gradient(90deg, #8b5cf6, #ec4899);
+    transform: translateY(-3px);
+}
+
+.btn-project-secondary {
+    border: 2px solid #6366f1;
+    color: #6366f1;
+    padding: 10px 22px;
+    border-radius: 12px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.3s ease;
+}
+
+.btn-project-secondary:hover {
+    background: #6366f1;
+    color: white;
+    transform: translateY(-3px);
+}
+
+.button-icon {
+    font-size: 1rem;
+}
+
+/* ================================== */
+/* 9. VIEW ALL BUTTON */
+/* ================================== */
+.view-all-container {
+    text-align: center;
+    margin-top: 50px;
+}
+
+.btn-view-all {
+    background: linear-gradient(90deg, #6366f1, #8b5cf6);
+    color: white;
+    padding: 14px 32px;
+    font-weight: 700;
+    font-size: 1rem;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-view-all:hover {
+    background: linear-gradient(90deg, #8b5cf6, #ec4899);
+    transform: translateY(-3px);
+}
+
+/* ================================== */
+/* 10. RESPONSIVE DESIGN */
+/* ================================== */
+@media (max-width: 1024px) {
+    .projects-grid-container {
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .project-title {
+        font-size: 1.2rem;
+    }
+
+    .projects-title {
+        font-size: 2rem;
+    }
+
+    .btn-project-primary,
+    .btn-project-secondary,
+    .btn-view-all {
+        width: 100%;
+        text-align: center;
+    }
+}

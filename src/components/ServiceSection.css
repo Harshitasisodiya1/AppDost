@@ -1,0 +1,178 @@
+/* ==================================== */
+/* 1. SECTION & GRID LAYOUT */
+/* ==================================== */
+
+.services-section {
+    padding: 80px 20px;
+    background: linear-gradient(135deg, #f0f4ff 0%, #e9f0ff 100%);
+}
+
+.services-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+/* ==================================== */
+/* 2. CARD STYLING WITH GLASSMORPHISM */
+/* ==================================== */
+/* ==================================== */
+/* ANIMATED GRADIENT HOVER FOR CARDS - UPDATED COLORS */
+/* ==================================== */
+
+/* Base card background as soft gradient */
+.service-card {
+    background: linear-gradient(135deg, #ffffff 0%, #f9f9fc 100%);
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+    transition: all 0.4s ease;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Overlay for animated gradient effect */
+.service-card::before {
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(45deg, #6366f1, #8b5cf6, #ec4899, #06b6d4);
+    background-size: 400% 400%;
+    z-index: 0;
+    opacity: 0.3;
+    transition: all 0.6s ease;
+    border-radius: 20px;
+}
+
+/* Card content above overlay */
+.service-card > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* On hover: animate gradient and elevate card */
+.service-card:hover::before {
+    animation: gradientMove 4s ease infinite;
+    opacity: 0.5;
+}
+
+.service-card:hover {
+    transform: translateY(-10px) scale(1.03);
+    box-shadow: 0 15px 40px rgba(139, 92, 246, 0.3); /* Violet shadow */
+    border: 1px solid rgba(139, 92, 246, 0.6);
+}
+
+/* Gradient animation keyframes */
+@keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Optional: icon wrapper gradient update */
+.card-icon-wrapper {
+    background: linear-gradient(135deg, #6366f1, #8b5cf6, #ec4899, #06b6d4);
+    width: 60px;
+    height: 60px;
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto 15px auto;
+    color: #fff;
+    font-size: 1.8rem;
+    transition: all 0.3s ease;
+}
+
+.service-card:hover .card-icon-wrapper {
+    transform: rotate(10deg) scale(1.1);
+}
+
+
+/* Card title */
+.card-title {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #1f2937;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+/* Card description */
+.card-description {
+    font-size: 1rem;
+    color: #4b5563;
+    line-height: 1.6;
+    text-align: center;
+}
+
+/* ==================================== */
+/* 4. FEATURES LIST WITH ICON ANIMATION */
+/* ==================================== */
+
+.card-features {
+    list-style: none;
+    padding: 0;
+    margin-top: 20px;
+    border-top: 1px solid rgba(203, 213, 225, 0.5);
+    padding-top: 20px;
+}
+
+.feature-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 12px;
+    font-size: 0.95rem;
+    color: #374151;
+    transition: color 0.3s;
+}
+
+.feature-item:hover {
+    color: #6366f1;
+}
+
+.check-icon {
+    color: #10b981;
+    margin-right: 12px;
+    font-size: 1.1rem;
+    transition: transform 0.3s, color 0.3s;
+}
+
+.feature-item:hover .check-icon {
+    transform: scale(1.2) rotate(10deg);
+    color: #3b82f6;
+}
+
+/* ==================================== */
+/* 5. RESPONSIVE TWEAKS */
+/* ==================================== */
+@media (max-width: 768px) {
+    .service-card {
+        padding: 25px;
+    }
+
+    .card-icon-wrapper {
+        width: 50px;
+        height: 50px;
+        font-size: 1.6rem;
+    }
+
+    .card-title {
+        font-size: 1.25rem;
+    }
+
+    .card-description {
+        font-size: 0.95rem;
+    }
+}

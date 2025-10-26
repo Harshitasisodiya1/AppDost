@@ -1,0 +1,199 @@
+/* ================================ */
+/* 1. SECTION LAYOUT */
+/* ================================ */
+.open-source-section {
+    padding: 80px 20px;
+    background: linear-gradient(135deg, #f5f7fa, #e4ebff);
+    font-family: 'Poppins', sans-serif;
+}
+
+.open-source-header {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.open-source-title {
+    font-size: 3rem;
+    font-weight: 800;
+    background: linear-gradient(90deg, #6366f1, #8b5cf6, #ec4899);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 10px;
+    transition: all 0.3s ease;
+}
+
+.open-source-title:hover {
+    letter-spacing: 2px;
+}
+
+.open-source-subtitle {
+    font-size: 1.1rem;
+    color: #4b5563;
+}
+
+/* ================================ */
+/* 2. GRID LAYOUT */
+/* ================================ */
+.projects-grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 35px;
+}
+
+/* ================================ */
+/* 3. PROJECT CARD STYLES */
+/* ================================ */
+.project-card {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(15px);
+    border-radius: 20px;
+    padding: 40px 25px 25px 25px;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    cursor: pointer;
+}
+
+.project-card:hover {
+    transform: translateY(-10px) scale(1.03);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+}
+
+/* ================================ */
+/* 4. ICON AREA */
+/* ================================ */
+.card-top-icon-area {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.5rem;
+    color: white;
+    margin-bottom: 20px;
+    transition: transform 0.5s ease, box-shadow 0.3s ease;
+}
+
+.project-card:hover .card-top-icon-area {
+    transform: scale(1.3) rotate(10deg);
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.4);
+}
+
+/* Icon Gradients */
+.deepfake-card .card-top-icon-area {
+    background: linear-gradient(135deg, #10b981, #34d399);
+}
+.noobot-card .card-top-icon-area {
+    background: linear-gradient(135deg, #f59e0b, #fbbf24);
+}
+.edutools-card .card-top-icon-area {
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+}
+.dialogflow-card .card-top-icon-area {
+    background: linear-gradient(135deg, #ec4899, #f472b6);
+}
+
+/* ================================ */
+/* 5. CARD TEXT CONTENT */
+/* ================================ */
+.card-content-body {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.project-title-card {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #111827;
+    background: linear-gradient(90deg, #6366f1, #8b5cf6, #ec4899);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.project-subtitle-card {
+    font-size: 0.9rem;
+    color: #6b7280;
+}
+
+/* ================================ */
+/* 6. TECHNOLOGY TAGS */
+/* ================================ */
+.project-tags-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.tech-tag-os {
+    background: rgba(255, 255, 255, 0.25);
+    color: #111827;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+}
+
+.tech-tag-os:hover {
+    background: linear-gradient(90deg, #8b5cf6, #ec4899);
+    color: white;
+    transform: scale(1.1);
+}
+
+/* ================================ */
+/* 7. DESCRIPTION & BUTTON */
+/* ================================ */
+.project-description-os {
+    font-size: 0.9rem;
+    color: #374151;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+.btn-github {
+    display: inline-block;
+    padding: 10px 22px;
+    background: linear-gradient(90deg, #6366f1, #8b5cf6);
+    color: white;
+    font-weight: 600;
+    border-radius: 12px;
+    text-decoration: none;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.btn-github:hover {
+    background: linear-gradient(90deg, #8b5cf6, #ec4899);
+    transform: translateY(-3px);
+}
+
+/* ================================ */
+/* 8. RESPONSIVE DESIGN */
+/* ================================ */
+@media (max-width: 1024px) {
+    .projects-grid-container {
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .project-title-card {
+        font-size: 1.2rem;
+    }
+
+    .open-source-title {
+        font-size: 2rem;
+    }
+
+    .btn-github {
+        width: 100%;
+        text-align: center;
+    }
+}
